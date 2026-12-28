@@ -4,7 +4,8 @@ Collected by a project's E2E run when the project installs this module (see `liq
 later). MagePrince Payment Fee adds the cash-on-delivery fee to the total; this module shows it in the Hyvä checkout
 as a line (the fee with its tax, total segment `payment_fee_tax`). The spec reads the totals by their segment classes
 and amounts, never by label, so it runs on stores in any language and number format. It uses the store profile's
-`product` (with its `qty`), `address`, first `shipping` method and `payment` methods.
+`cartProduct` (its `product` when it has none, with its `qty`), `address`, first `shipping` method and `payment`
+methods.
 
 `payment-fee.spec.mjs` (desktop, as a guest):
 - with the profile's other payment method there is no fee line; with `cashondelivery` a fee line appears, and the
