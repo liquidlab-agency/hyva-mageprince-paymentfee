@@ -30,9 +30,10 @@ async function shownTotals(page) {
     };
 }
 
-/** Fills the cart with the profile's product and takes the checkout as far as payment. */
+/** Fills the cart with the profile's cartProduct (its product when it has none) and takes the checkout as far as
+    payment: a real product can be sold out for the cart while its page still says in stock. */
 async function toPayment(page, store, email) {
-    await addToCart(page, store.product);
+    await addToCart(page, store.cartProduct ?? store.product);
     await openCheckout(page);
     await fillCheckoutAddress(page, store.address, email);
     await chooseShipping(page, store.shipping[0]);
